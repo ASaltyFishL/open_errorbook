@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR识别与AI优化系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📸 OCR识别与AI优化系统</h1>
+            <p>支持图片上传、区域框选、OCR识别和AI优化</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：图片上传和显示区域 -->
+            <div class="left-panel">
+                <div class="upload-section">
+                    <h2>📤 上传图片</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">📁</span>
+                            <p>点击或拖拽图片到此处</p>
+                            <p class="upload-hint">支持 JPG、PNG 格式</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="image-section" id="imageSection" style="display: none;">
+                    <h2>🖼️ 图片预览</h2>
+                    <div class="image-container">
+                        <canvas id="imageCanvas"></canvas>
+                        <div class="crop-overlay" id="cropOverlay"></div>
+                    </div>
+                    <div class="image-controls">
+                        <button class="btn btn-secondary" id="selectAreaBtn">🔲 框选区域</button>
+                        <button class="btn btn-secondary" id="clearSelectionBtn" disabled>🗑️ 清除选择</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：OCR结果和AI优化 -->
+            <div class="right-panel">
+                <div class="config-section">
+                    <h2>⚙️ 配置</h2>
+                    <div class="config-item">
+                        <label>识别方式：</label>
+                        <select id="recognitionType">
+                            <option value="ocr">传统OCR</option>
+                            <option value="doubao">豆包大模型</option>
+                        </select>
+                    </div>
+                    
+                    <!-- OCR提供商配置（仅在选择传统OCR时显示） -->
+                    <div class="config-item" id="ocrProviderConfig">
+                        <label>OCR提供商：</label>
+                        <select id="providerSelect">
+                            <option value="baidu">百度OCR</option>
+                            <option value="aliyun" id="aliyunOption">阿里云OCR</option>
+                        </select>
+                        <span id="aliyunHint" style="display:none; color:#ff9800; font-size:0.9em; margin-left:10px;">
+                            阿里云OCR配置未完成
+                        </span>
+                    </div>
+                    
+                    <!-- 豆包模型配置（仅在选择豆包大模型时显示） -->
+                    <div class="config-item" id="doubaoConfig" style="display: none;">
+                        <label>题目类型：</label>
+                        <select id="questionType">
+                            <option value="">请选择题型（可选）</option>
+                            <option value="数学">数学</option>
+                            <option value="语文">语文</option>
+                            <option value="英语">英语</option>
+                            <option value="物理">物理</option>
+                            <option value="化学">化学</option>
+                            <option value="历史">历史</option>
+                            <option value="地理">地理</option>
+                            <option value="政治">政治</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 传统OCR的AI优化选项 -->
+                    <div class="config-item" id="aiOptimizeConfig">
+                        <label>
+                            <input type="checkbox" id="useAICheck" checked>
+                            启用AI优化
+                        </label>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <h2>🚀 操作</h2>
+                    <div class="action-buttons">
+                        <!-- 传统OCR按钮 -->
+                        <div id="ocrButtons">
+                            <button class="btn btn-primary" id="recognizeFullBtn">✨ 识别整图</button>
+                            <button class="btn btn-primary" id="recognizeCropBtn" disabled>📝 识别选中区域</button>
+                            <button class="btn btn-info" id="optimizeBtn" disabled>AI优化文本</button>
+                        </div>
+                        
+                        <!-- 豆包大模型按钮 -->
+                        <div id="doubaoButtons" style="display: none;">
+                            <button class="btn btn-primary" id="doubaoRecognizeBtn">✨ 识别题目</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h2>📝 识别结果</h2>
+                    <div class="result-tabs">
+                        <button class="tab-btn active" data-tab="original">原始文本</button>
+                        <button class="tab-btn" data-tab="optimized">AI优化</button>
+                    </div>
+                    <div class="result-content">
+                        <div class="tab-pane active" id="originalTab">
+                            <textarea id="originalText" readonly placeholder="OCR识别结果将显示在这里..."></textarea>
+                            <div class="result-info" id="originalInfo"></div>
+                        </div>
+                        <div class="tab-pane" id="optimizedTab">
+                            <textarea id="optimizedText" readonly placeholder="AI优化后的文本将显示在这里..."></textarea>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn btn-small" id="copyOriginalBtn">复制原始</button>
+                        <button class="btn btn-small" id="copyOptimizedBtn">复制优化</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>处理中...</p>
+        </div>
+    </div>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>
+

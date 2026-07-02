@@ -1,0 +1,43 @@
+# IDE
+.idea/
+.idea/*.iml
+*.iml
+.vscode/
+**/.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Frontend build and dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Python cache and environments
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/venv/
+**/*.py[cod]
+
+# Local env files
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Python build artifacts
+**/build/
+**/dist/
+**/*.egg-info/
+
+# Logs and coverage
+**/*.log
+**/.coverage
+**/htmlcov/
+
+# Runtime uploads and databases
+mistskebook/uploads/
+**/*.db
+**/*.sqlite
+**/*.sqlite3

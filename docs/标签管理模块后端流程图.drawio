@@ -1,0 +1,80 @@
+<mxfile host="app.diagrams.net" modified="2026-04-30T00:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="mistake-tag-bind-flow" name="错题标签绑定关联设计流程图">
+    <mxGraphModel dx="1076" dy="594" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="开始" style="shape=mxgraph.flowchart.terminator;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="755" y="40" width="90" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="submit" value="前端提交错题与标签绑定请求" style="shape=mxgraph.flowchart.process;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="600" y="130" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="parse" value="后端接收请求并解析用户身份" style="shape=mxgraph.flowchart.process;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="610" y="230" width="380" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mistakeCheck" value="查询错题记录并校验归属" style="shape=mxgraph.flowchart.process;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="630" y="330" width="340" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tagCheck" value="查询标签记录并校验可用性" style="shape=mxgraph.flowchart.process;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="630" y="430" width="340" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="validDecision" value="校验是否通过" style="shape=mxgraph.flowchart.decision;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="722.5" y="540" width="155" height="127.5" as="geometry" />
+        </mxCell>
+        <mxCell id="error" value="返回错误提示" style="shape=mxgraph.flowchart.process;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="574" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="clearOld" value="清理该错题原有标签关联" style="shape=mxgraph.flowchart.process;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="620" y="720" width="360" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="writeRelation" value="写入错题标签关联表" style="shape=mxgraph.flowchart.process;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="650" y="820" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="return" value="返回绑定结果" style="shape=mxgraph.flowchart.process;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="690" y="920" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="结束" style="shape=mxgraph.flowchart.terminator;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="755" y="1030" width="90" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="start" target="submit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="submit" target="parse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="parse" target="mistakeCheck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="mistakeCheck" target="tagCheck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="tagCheck" target="validDecision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="validDecision" target="error">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="validDecision" target="clearOld">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="clearOld" target="writeRelation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="writeRelation" target="return">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="return" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=24;" edge="1" parent="1" source="error" target="end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="1055" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
